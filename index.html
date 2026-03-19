@@ -1,0 +1,268 @@
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Happy Birthday</title>
+    <link href='https://fonts.googleapis.com/css?family=Cinzel Decorative' rel='stylesheet'>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <style>
+        h1 {
+            /* text-align: right; */
+            font-family: "Montserrat", sans-serif;
+            font-size: 2em;
+            /* text-decoration: underline overline; */
+            /* text-decoration-color: blue; */
+            color: #FF7F50;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        h2 {
+            text-align: center;
+            /* text-align: right; */
+            font-family: "Montserrat", sans-serif;
+            font-size: 1em;
+            /* text-decoration: underline; */
+            text-decoration-color: white;
+            /* color: yellow; */
+            font-weight: normal;
+
+        }
+
+        body {
+            /* background-color: #118ab2; */
+            padding: 50px;
+        }
+
+        @media  (max-width :760px) {
+            body{
+                padding: 20px;
+            }
+        }
+
+        .cake {
+            position: absolute;
+            width: 250px;
+            height: 200px;
+            /* top: 20%; */
+            /* left: 20%; */
+            /* margin-top: 90px; */
+            /* margin-left: -100px; */
+        }
+
+        .plate {
+            width: 270px;
+            height: 110px;
+            position: absolute;
+            bottom: -10px;
+            left: -10px;
+            background-color: #ccc;
+            border-radius: 50%;
+            box-shadow: 0 2px 0 #b3b3b3, 0 4px 0 #b3b3b3, 0 5px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .cake>* {
+            position: absolute;
+        }
+
+        .layer {
+            position: absolute;
+            display: block;
+            width: 250px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #553c13;
+            box-shadow: 0 2px 0px #6a4b18, 0 4px 0px #33240b, 0 6px 0px #32230b, 0 8px 0px #31230b, 0 10px 0px #30220b, 0 12px 0px #2f220b, 0 14px 0px #2f210a, 0 16px 0px #2e200a, 0 18px 0px #2d200a, 0 20px 0px #2c1f0a, 0 22px 0px #2b1f0a, 0 24px 0px #2a1e09, 0 26px 0px #2a1d09, 0 28px 0px #291d09, 0 30px 0px #281c09;
+        }
+
+        .layer-top {
+            top: 0px;
+        }
+
+        .layer-middle {
+            top: 33px;
+        }
+
+        .layer-bottom {
+            top: 66px;
+        }
+
+        .icing {
+            top: 2px;
+            left: 5px;
+            background-color: #f0e4d0;
+            width: 240px;
+            height: 90px;
+            border-radius: 50%;
+        }
+
+        .icing:before {
+            content: "";
+            position: absolute;
+            top: 4px;
+            right: 5px;
+            bottom: 6px;
+            left: 5px;
+            background-color: #f4ebdc;
+            box-shadow: 0 0 4px #f6efe3, 0 0 4px #f6efe3, 0 0 4px #f6efe3;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .drip {
+            display: block;
+            width: 50px;
+            height: 60px;
+            border-bottom-left-radius: 25px;
+            border-bottom-right-radius: 25px;
+            background-color: #f0e4d0;
+        }
+
+        .drip1 {
+            top: 53px;
+            left: 5px;
+            transform: skewY(15deg);
+            height: 48px;
+            width: 40px;
+        }
+
+        .drip2 {
+            top: 69px;
+            left: 181px;
+            transform: skewY(-15deg);
+        }
+
+        .drip3 {
+            top: 54px;
+            left: 90px;
+            width: 80px;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+
+        .candle {
+            background-color: #7B020B;
+            width: 16px;
+            height: 50px;
+            border-radius: 8px/4px;
+            top: -20px;
+            left: 50%;
+            margin-left: -8px;
+            z-index: 10;
+        }
+
+        .candle:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 16px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #ad030f;
+        }
+
+        .flame {
+            position: absolute;
+            background-color: orange;
+            width: 15px;
+            height: 35px;
+            border-radius: 10px 10px 10px 10px/25px 25px 10px 10px;
+            top: -34px;
+            left: 50%;
+            margin-left: -7.5px;
+            z-index: 10;
+            box-shadow: 0 0 10px rgba(255, 165, 0, 0.5), 0 0 20px rgba(255, 165, 0, 0.5), 0 0 60px rgba(255, 165, 0, 0.5), 0 0 80px rgba(255, 165, 0, 0.5);
+            transform-origin: 50% 90%;
+            animation: flicker 1s ease-in-out alternate infinite;
+        }
+
+        @keyframes flicker {
+            0% {
+                transform: skewX(5deg);
+                box-shadow: 0 0 10px rgba(255, 165, 0, 0.2), 0 0 20px rgba(255, 165, 0, 0.2), 0 0 60px rgba(255, 165, 0, 0.2), 0 0 80px rgba(255, 165, 0, 0.2);
+            }
+
+            25% {
+                transform: skewX(-5deg);
+                box-shadow: 0 0 10px rgba(255, 165, 0, 0.5), 0 0 20px rgba(255, 165, 0, 0.5), 0 0 60px rgba(255, 165, 0, 0.5), 0 0 80px rgba(255, 165, 0, 0.5);
+            }
+
+            50% {
+                transform: skewX(10deg);
+                box-shadow: 0 0 10px rgba(255, 165, 0, 0.3), 0 0 20px rgba(255, 165, 0, 0.3), 0 0 60px rgba(255, 165, 0, 0.3), 0 0 80px rgba(255, 165, 0, 0.3);
+            }
+
+            75% {
+                transform: skewX(-10deg);
+                box-shadow: 0 0 10px rgba(255, 165, 0, 0.4), 0 0 20px rgba(255, 165, 0, 0.4), 0 0 60px rgba(255, 165, 0, 0.4), 0 0 80px rgba(255, 165, 0, 0.4);
+            }
+
+            100% {
+                transform: skewX(5deg);
+                box-shadow: 0 0 10px rgba(255, 165, 0, 0.5), 0 0 20px rgba(255, 165, 0, 0.5), 0 0 60px rgba(255, 165, 0, 0.5), 0 0 80px rgba(255, 165, 0, 0.5);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Joyeux anniversaire Maman🌹❤</h1>
+    <div
+        style="position: relative; height: 300px;display: flex ; justify-content: center; align-items: center; width: 100%;">
+        <div class="cake">
+            <div class="plate"></div>
+            <div class="layer layer-bottom"></div>
+            <div class="layer layer-middle"></div>
+            <div class="layer layer-top"></div>
+            <div class="icing"></div>
+            <div class="drip drip1"></div>
+            <div class="drip drip2"></div>
+            <div class="drip drip3"></div>
+            <div class="candle">
+                <div class="flame"></div>
+                <div class="star"></div>
+                <div class="star a"></div>
+                <div class="star b"></div>
+                <div class="star c"></div>
+                <div class="star d"></div>
+                <div class="star e"></div>
+                <div class="star f"></div>
+                <div class="star g"></div>
+                <div class="star h"></div>
+                <div class="star i"></div>
+                <div class="star j"></div>
+                <div class="star k"></div>
+                <div class="star l"></div>
+                <div class="star m"></div>
+                <div class="star n"></div>
+
+            </div>
+        </div>
+    </div>
+    <h2>Joyeux
+        anniversaire à une maman exceptionnelle
+        Aujourd’hui, nous célébrons bien plus qu’un anniversaire… nous célébrons une femme au cœur immense.
+        Une femme qui, malgré les hauts et les bas, a toujours été là. Comme le dis Fally ipupa laday D (malgre les
+        hauts et les bas elle est toujours là tout son cœur est plein d’amour)ca c’est une chanson spéciale pour
+        vous toujours forte, toujours aimante.
+        Merci pour la patience, pour votre soutien, pour votre amour sincère.
+        Merci de ne jamais nous avoir laissés seuls face aux difficultés. Je suis tellement contente quand vous
+        m’appeler ma (minie ) 🥹
+        Comme on le dit souvent, une vraie maman ne se mesure pas seulement par les mots, mais par les actes… et
+        vous 🫶vous êtes une maman en or 💛
+        De la part de vos enfants : Vignon, Julio, Orlane , Sélia
+        On vous aime très fort.
+        Que cette nouvelle année vous apporte autant de bonheur que vous en donnez autour de vous .
+        Joyeux anniversaire notre piler celle chez qui on es en sécurité</h2>
+
+
+</body>
+
+</html>
